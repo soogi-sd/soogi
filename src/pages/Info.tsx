@@ -33,7 +33,7 @@ export function Featured() {
     <div className="wrap sec narrow doc">
       <div className="sec-h"><h2>الإعلان المميز</h2></div>
       <p>قريباً: تقدر تخلي إعلانك يظهر في أول الصفحة وعليه شارة "مميز" عشان يوصل لناس أكتر وتبيع أسرع.</p>
-      <a className="btn-r" href="#/contact">اسألنا عنه</a>
+      {CONTACT_WHATSAPP && <a className="btn-g" target="_blank" rel="noopener noreferrer" href={"https://wa.me/" + CONTACT_WHATSAPP + "?text=" + encodeURIComponent("السلام عليكم، عايز أسأل عن الإعلان المميز في سوقي")}>اسألنا عنه واتساب</a>}
     </div>
   );
 }

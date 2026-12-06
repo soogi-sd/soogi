@@ -4,6 +4,7 @@ import ProductCard from "../components/ProductCard";
 import Slider from "../components/Slider";
 import { ITEMS, Item, getItem, CATS } from "../data";
 import { useStore } from "../store";
+import { CatIcon } from "../icons";
 
 export default function Home() {
   const { recent } = useStore();
@@ -22,7 +23,7 @@ export default function Home() {
         <div className="why">
           {CATS.slice(0, 4).map((c) => (
             <a key={c.id} href={"#/cat/" + c.id} className="why-c" style={{ background: `linear-gradient(135deg, ${c.from}, ${c.to})` }}>
-              <span>{c.e}</span><b>{c.name}</b>
+              <span><CatIcon id={c.id} size={46} /></span><b>{c.name}</b>
             </a>
           ))}
         </div>
