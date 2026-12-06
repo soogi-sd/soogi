@@ -1,4 +1,4 @@
--- سوقي: تحديث ما بعد الإطلاق. شغّله مرة واحدة في SQL Editor (بعد schema.sql)
+-- بيناتنا: تحديث ما بعد الإطلاق. شغّله مرة واحدة في SQL Editor (بعد schema.sql)
 
 -- 1) "تم البيع"
 alter table public.listings add column if not exists sold boolean not null default false;

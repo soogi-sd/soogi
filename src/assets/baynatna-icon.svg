@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 18 232 212" width="240" height="219">
+<defs>
+  <linearGradient id="bg" x1="0.1" y1="0" x2="0.9" y2="1">
+    <stop offset="0" stop-color="#ffb000"/><stop offset=".45" stop-color="#ff6a00"/><stop offset="1" stop-color="#e02a08"/>
+  </linearGradient>
+  <linearGradient id="bs" x1="0" y1="0" x2="1" y2="0.2">
+    <stop offset="0" stop-color="#ff3d00"/><stop offset="1" stop-color="#b81800"/>
+  </linearGradient>
+  <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<!-- speed lines -->
+<g fill="url(#bg)">
+  <rect x="6" y="92" width="34" height="9" rx="4.5"/>
+  <rect x="0" y="113" width="46" height="9" rx="4.5" transform="translate(4 0)"/>
+  <rect x="12" y="134" width="30" height="9" rx="4.5"/>
+</g>
+<!-- bag -->
+<path d="M96 80V62a26 26 0 0 1 52 0V80" fill="none" stroke="url(#bg)" stroke-width="13" stroke-linecap="round"/>
+<path d="M148 80V62a26 26 0 0 0-26-26" fill="none" stroke="#b81800" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" transform="translate(-0 0)"/>
+<path d="M72 84h98q8 0 9.5 8L198 204q1.5 14-12 14H56q-13.500 0-12-14L62.500 92Q64 84 72 84Z" fill="none" stroke="url(#bg)" stroke-width="14" stroke-linejoin="round"/>
+<path d="M72 84h98q8 0 9.5 8L198 204q1.5 14-12 14H56q-13.500 0-12-14L62.500 92Q64 84 72 84Z" fill="url(#gl)" opacity=".25"/>
+<!-- B -->
+<path fill="url(#bg)" fill-rule="evenodd" d="M90 106h40c19 0 30 10 30 24 0 9-5 16-13 19 11 3 18 11 18 23 0 16-13 25-33 25H90Zm20 15v18h17c7 0 11-3 11-9s-4-9-11-9Zm0 33v23h19c8 0 13-4 13-11.500S137 154 129 154Z"/>
+<!-- swoosh -->
+<path d="M36 206C66 150 142 132 206 104 164 140 98 152 36 206Z" fill="url(#bs)" stroke="var(--cut,#fff)" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+<!-- sparkle -->
+<path d="M204 44l4.500 13.500L222 62l-13.500 4.500L204 80l-4.500-13.500L186 62l13.500-4.500Z" fill="#ffb000"/>
+</svg>

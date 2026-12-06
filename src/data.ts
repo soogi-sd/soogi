@@ -18,7 +18,7 @@ export const CATS: Cat[] = [
   { id: "services", name: "خدمات", e: "🛠️", from: "#dfc3cc", to: "#f0e1e6" },
 ];
 
-const BASE_ITEMS: Item[] = [
+export const BASE_ITEMS: Item[] = [
   { id: 1, title: "كتاب أساسيات البرمجة بلغة C", price: 6000, cat: "books", cond: "مستعمل", fac: "الحاسوب", seller: "أحمد", phone: "249912345601", e: "📘", h: 215, n: 3, views: 120, desc: "الطبعة الأخيرة، نظيف وما فيه كتابة. مناسب للسنة الأولى." },
   { id: 2, title: "لابتوب HP Core i5 رام 8", price: 420000, cat: "computers", cond: "مستعمل", fac: "الهندسة", seller: "مها", phone: "249912345602", e: "💻", h: 200, n: 5, views: 310, desc: "شغال تمام، بطارية ساعتين، معاه شنطة وشاحن أصلي." },
   { id: 3, title: "آلة حاسبة علمية Casio fx-991", price: 18000, cat: "office", cond: "جديد", fac: "العلوم", seller: "عمر", phone: "249912345603", e: "🧮", h: 40, n: 2, views: 95, desc: "جديدة بالكرتونة، مسموحة في الامتحانات." },
@@ -37,10 +37,6 @@ const BASE_ITEMS: Item[] = [
   { id: 16, title: "فستان تخرج مقاس M", price: 40000, cat: "clothes", cond: "مستعمل", fac: "الآداب", seller: "سارة", phone: "249912345604", e: "👗", h: 300, n: 3, views: 100, desc: "لبسته مرة واحدة." },
 ];
 
-// ITEMS = البيانات التجريبية + الإعلانات التي وافقت عليها الإدارة (تُحدَّث من store.tsx)
-export let ITEMS: Item[] = SHOW_DEMO ? BASE_ITEMS : [];
-export function setMarket(extra: Item[]) { ITEMS = [...(SHOW_DEMO ? BASE_ITEMS : []), ...extra]; }
 
 export const money = (n: number) => n.toLocaleString("en-US") + " ج.س";
-export const getItem = (id: number | string) => ITEMS.find((i) => i.id === Number(id));
 export const getCat = (id: string) => CATS.find((c) => c.id === id);

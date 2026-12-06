@@ -1,17 +1,17 @@
-/* هوية سوقي: أخضر زمردي + ذهبي (فوق هيكل التصميم الأصلي) */
-:root{--primary-50:#e1f5f1;--primary-100:#b0e3da;--primary-400:#16a08d;--primary-500:#0b7d6e;--primary-600:#086356;--primary-800:#04362f;--gold:#f4b223;--bg:#f6faf9;--secondary-500:#0b7d6e;
-  --h1a:#0b7d6e;--h1b:#04362f;--h2a:#14532d;--h2b:#052e16;--h3a:#134e4a;--h3b:#042f2e}
+/* هوية بيناتنا: برتقالي + فحمي (فوق هيكل التصميم الأصلي) */
+:root{--primary-50:#fff1e6;--primary-100:#ffd9b8;--primary-400:#ff8a2b;--primary-500:#f26100;--primary-600:#d65300;--primary-800:#1c2530;--gold:#ffb000;--bg:#fffaf5;--secondary-500:#f26100;
+  --h1a:#ff7a10;--h1b:#d63a0a;--h2a:#2a3543;--h2b:#121920;--h3a:#f58220;--h3b:#b8310a}
 body{font-family:Cairo,Tajawal,Tahoma,sans-serif;background:var(--bg)}
 /* الهيدر */
-.hdr-top{background:var(--primary-800);border-color:transparent;color:#d7f2ec}
-.deliver small{color:#9fd3c8}
+.hdr-top{background:var(--primary-800);border-color:transparent;color:#e8edf2}
+.deliver small{color:#b6c0cc}
 .top-links{color:#fff}.lang{border-color:#ffffff40}
 .sell{background:var(--gold);color:var(--primary-800)}.sell:hover,.btn-w:hover,.news button:hover{filter:brightness(.92)}
 .ico em{background:var(--gold);color:var(--primary-800)}
 .heart.on{color:#e0245e}
 /* البنر */
 .hero{position:relative}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 18%,#ffffff14 0 130px,#0000 131px),radial-gradient(circle at 90% 92%,#f4b2231f 0 170px,#0000 171px)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 18%,#ffffff14 0 130px,#0000 131px),radial-gradient(circle at 90% 92%,#ffb0001f 0 170px,#0000 171px)}
 .hero-txt,.hero-art{position:relative;z-index:1}
 .btn-w{background:var(--gold);color:var(--primary-800)}
 .dots button.on{background:var(--gold)}
@@ -20,12 +20,12 @@ body{font-family:Cairo,Tajawal,Tahoma,sans-serif;background:var(--bg)}
 .sec-h h2::before{content:"";position:absolute;inset-inline-start:0;top:.25em;bottom:.25em;width:5px;border-radius:3px;background:var(--gold)}
 .pcard:hover{border-color:var(--primary-500)}
 /* الفوتر */
-.ftr{background:var(--primary-800);border-color:transparent;color:#cfeae4}
+.ftr{background:var(--primary-800);border-color:transparent;color:#d5dce4}
 .news h4,.cols h5{color:#fff}
-.news p,.cols a{color:#bfe3da}.cols a:hover{color:var(--gold)}
-.cols,.copy{border-color:#ffffff1f}.copy{color:#8fc5b9}
+.news p,.cols a{color:#c3ccd6}.cols a:hover{color:var(--gold)}
+.cols,.copy{border-color:#ffffff1f}.copy{color:#98a4b2}
 .news input{background:#ffffff14;border-color:#ffffff26;color:#fff}
-.news input::placeholder{color:#9fd3c8}
+.news input::placeholder{color:#b6c0cc}
 .news button{background:var(--gold);color:var(--primary-800)}
 
 /* أيقونات الأقسام والقائمة */

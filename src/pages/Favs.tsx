@@ -1,9 +1,9 @@
 import ProductCard from "../components/ProductCard";
-import { Item, getItem } from "../data";
+import { Item } from "../data";
 import { useStore } from "../store";
 
 export default function Favs() {
-  const { favs } = useStore();
+  const { favs, getItem } = useStore();
   const l = favs.map(getItem).filter(Boolean) as Item[];
   return (
     <div className="wrap sec">

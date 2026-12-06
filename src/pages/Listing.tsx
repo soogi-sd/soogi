@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
 import Categories from "../components/Categories";
 import ProductCard from "../components/ProductCard";
-import { ITEMS, getCat } from "../data";
+import { getCat } from "../data";
+import { useStore } from "../store";
 
 export default function Listing({ catId, query }: { catId?: string; query?: string }) {
+  const { items: ITEMS } = useStore();
   const [cond, setCond] = useState("");
   const [sort, setSort] = useState("new");
   const title = query ? "نتائج البحث: " + query : catId === "all" || !catId ? "كل الإعلانات" : getCat(catId)?.name ?? "القسم";
@@ -11,7 +13,7 @@ export default function Listing({ catId, query }: { catId?: string; query?: stri
     let l = ITEMS.filter((i) => (query ? (i.title + i.desc + i.fac).includes(query) : catId === "all" || !catId || i.cat === catId));
     if (cond) l = l.filter((i) => i.cond === cond);
     return [...l].sort((a, b) => (sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : b.id - a.id));
-  }, [catId, query, cond, sort]);
+  }, [ITEMS, catId, query, cond, sort]);
   return (
     <>
       <Categories active={catId} />

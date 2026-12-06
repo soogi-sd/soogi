@@ -18,7 +18,7 @@ export default function Header() {
         <div className="wrap hdr-top-in">
           <div className="deliver">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <div><p><b>التسليم بالمقابلة داخل الجامعة</b></p><small>بدون شحن، والدفع للبائع مباشرة</small></div>
+            <div><p><b>التسليم بالاتفاق بين البائع والمشتري</b></p><small>بدون شحن، والدفع للبائع مباشرة</small></div>
           </div>
           <div className="top-links">
             {isAdmin && <a href="#/admin">الإدارة</a>}
@@ -29,9 +29,9 @@ export default function Header() {
       </div>
       <div className="hdr-main">
         <div className="wrap hdr-main-in">
-          <a href="#/" className="logo" aria-label="سوقي">
+          <a href="#/" className="logo" aria-label="بيناتنا">
             <Logo />
-            <span className="logo-txt"><b>سوقي</b><small>أقرب إليك</small></span>
+            <span className="logo-txt"><b>بيناتنا</b><small>سوق الطلاب</small></span>
           </a>
           <div className="shopby">
             <button className="shopby-btn" onClick={() => setOpen(!open)} aria-expanded={open}>
@@ -48,7 +48,7 @@ export default function Header() {
           </div>
           <form className="search" onSubmit={submit} role="search">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" style={{ stroke: "var(--primary-500)" }}/></svg>
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث في سوقي" aria-label="بحث" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث في بيناتنا" aria-label="بحث" />
           </form>
           <a href="#/add" className="sell">بيع حاجتك</a>
           <a href={user ? "#/my" : "#/login"} className="acct">

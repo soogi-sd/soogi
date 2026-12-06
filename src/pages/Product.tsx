@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ProductCard, { Pic } from "../components/ProductCard";
 import Slider from "../components/Slider";
-import { ITEMS, getCat, getItem, money } from "../data";
+import { getCat, money } from "../data";
 import { useStore } from "../store";
 import { useAuth } from "../auth";
 import { supabase } from "../supabase";
@@ -10,8 +10,8 @@ import { go } from "../router";
 const REPORT = ["إعلان مخالف أو ممنوع", "احتيال أو سعر غير حقيقي", "إعلان مكرر", "الحاجة تم بيعها", "سبب آخر"];
 
 export default function Product({ id }: { id: string }) {
+  const { cart, favs, toggleCart, toggleFav, addRecent, say, items: ITEMS, getItem } = useStore();
   const it = getItem(id);
-  const { cart, favs, toggleCart, toggleFav, addRecent, say } = useStore();
   const { user } = useAuth();
   const [rep, setRep] = useState<null | { reason: string; note: string }>(null);
   const [pic, setPic] = useState(0);
@@ -19,7 +19,7 @@ export default function Product({ id }: { id: string }) {
   if (!it) return <div className="wrap sec"><div className="empty"><p>الحاجة غير موجودة.</p><a className="btn-r" href="#/">الرئيسية</a></div></div>;
   const cat = getCat(it.cat)!;
   const sim = ITEMS.filter((x) => x.cat === it.cat && x.id !== it.id);
-  const msg = encodeURIComponent(`السلام عليكم، شفت إعلانك في سوقي: ${it.title} (${money(it.price)}). ما زالت متاحة؟`);
+  const msg = encodeURIComponent(`السلام عليكم، شفت إعلانك في بيناتنا: ${it.title} (${money(it.price)}). ما زالت متاحة؟`);
   return (
     <>
       <div className="wrap crumbs"><a href="#/">الرئيسية</a> / <a href={"#/cat/" + cat.id}>{cat.name}</a></div>

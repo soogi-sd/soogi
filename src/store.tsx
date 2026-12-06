@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, ReactNode } from "react";
 import { useAuth } from "./auth";
-import { CATS, Item, setMarket } from "./data";
+import { BASE_ITEMS, CATS, Item } from "./data";
+import { SHOW_DEMO } from "./config";
 import { BUCKET, deleteImages, supabase } from "./supabase";
 
 export type Listing = {
@@ -25,6 +26,7 @@ type Ctx = {
   removeListing: (l: Listing) => Promise<void>;
   setSold: (l: Listing, sold: boolean) => Promise<void>;
   refreshMarket: () => Promise<void>;
+  items: Item[]; getItem: (id: number | string) => Item | undefined;
   toast: string; say: (t: string) => void;
 };
 const S = createContext<Ctx>(null as unknown as Ctx);
@@ -76,7 +78,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => { setMineLoaded(false); refreshMine(); }, [refreshMine]);
 
   // الإعلانات المقبولة تدخل السوق (الأحدث في الآخر لأن الرئيسية تعكس الترتيب)
-  useMemo(() => setMarket([...market].reverse().map(toItem)), [market]);
+  const items = useMemo(() => [...(SHOW_DEMO ? BASE_ITEMS : []), ...[...market].reverse().map(toItem)], [market]);
+  const getItem = useCallback((id: number | string) => items.find((i) => i.id === Number(id)), [items]);
 
   // يرفع الصور الجديدة (data URL) ويترك الروابط القديمة كما هي
   async function uploadAll(srcs: string[], paths: string[]): Promise<string[]> {
@@ -103,7 +106,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const flip = (l: number[], id: number) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]);
   const value: Ctx = {
-    cart, favs, recent, listings, mineLoaded, loading, toast, say: setToast, refreshMarket,
+    cart, favs, recent, listings, mineLoaded, loading, toast, say: setToast, refreshMarket, items, getItem,
     toggleCart: (id) => { setCart((l) => flip(l, id)); setToast(cart.includes(id) ? "تمت الإزالة من سلتي" : "تمت الإضافة إلى سلتي"); },
     toggleFav: (id) => { setFavs((l) => flip(l, id)); setToast(favs.includes(id) ? "تمت الإزالة من المفضلة" : "تمت الإضافة إلى المفضلة"); },
     addRecent: (id) => setRecent((l) => [id, ...l.filter((x) => x !== id)].slice(0, 8)),

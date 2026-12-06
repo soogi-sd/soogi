@@ -1,4 +1,4 @@
-# نشر سوقي
+# نشر بيناتنا
 
 ## 1) تحديث قاعدة البيانات (مرة واحدة)
 Supabase ← SQL Editor ← الصق محتوى `supabase/migration-2.sql` ← Run.

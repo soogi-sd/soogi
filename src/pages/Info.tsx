@@ -1,4 +1,4 @@
-import { CONTACT_WHATSAPP, MEET_POINTS } from "../config";
+import { CONTACT_WHATSAPP } from "../config";
 
 export function Contact() {
   return (
@@ -15,11 +15,10 @@ export function Contact() {
 export function Points() {
   return (
     <div className="wrap sec narrow doc">
-      <div className="sec-h"><h2>نقاط التسليم</h2></div>
-      <p>الأفضل تقابل البائع أو المشتري في مكان عام ومزدحم داخل الجامعة، ونقترح:</p>
-      <ul>{MEET_POINTS.map((p) => <li key={p}>{p}</li>)}</ul>
-      <h3>قبل ما تستلم</h3>
+      <div className="sec-h"><h2>نصائح السلامة</h2></div>
+      <p>بيناتنا تربط بينك وبين الطرف الآخر فقط، وأنتما تتفقان مباشرة على مكان وطريقة التسليم. الأفضل دائماً:</p>
       <ul>
+        <li>اختر مكاناً عاماً ومزدحماً للمقابلة.</li>
         <li>افحص الحاجة وجرّبها قبل الدفع.</li>
         <li>لا تحوّل مبلغاً مقدماً لشخص ما تعرفه.</li>
         <li>قابله في النهار، ولو تقدر خلّي معاك زميل.</li>
@@ -33,7 +32,7 @@ export function Featured() {
     <div className="wrap sec narrow doc">
       <div className="sec-h"><h2>الإعلان المميز</h2></div>
       <p>قريباً: تقدر تخلي إعلانك يظهر في أول الصفحة وعليه شارة "مميز" عشان يوصل لناس أكتر وتبيع أسرع.</p>
-      {CONTACT_WHATSAPP && <a className="btn-g" target="_blank" rel="noopener noreferrer" href={"https://wa.me/" + CONTACT_WHATSAPP + "?text=" + encodeURIComponent("السلام عليكم، عايز أسأل عن الإعلان المميز في سوقي")}>اسألنا عنه واتساب</a>}
+      {CONTACT_WHATSAPP && <a className="btn-g" target="_blank" rel="noopener noreferrer" href={"https://wa.me/" + CONTACT_WHATSAPP + "?text=" + encodeURIComponent("السلام عليكم، عايز أسأل عن الإعلان المميز في بيناتنا")}>اسألنا عنه واتساب</a>}
     </div>
   );
 }
