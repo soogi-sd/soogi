@@ -61,7 +61,7 @@ function Card({ l, act }: { l: Listing; act: Act }) {
 }
 
 export default function Admin() {
-  const { user, ready, isAdmin } = useAuth();
+  const { user, ready, isAdmin, adminChecking } = useAuth();
   const { refreshMarket, say } = useStore();
   const [all, setAll] = useState<Listing[]>([]);
   const [tab, setTab] = useState<Listing["status"] | "reports">("pending");
@@ -80,7 +80,8 @@ export default function Admin() {
 
   if (!ready) return null;
   if (!user) return <div className="wrap sec narrow"><div className="empty"><p>سجّل دخولك بحساب الإدارة.</p><a className="btn-r" href="#/login">دخول</a></div></div>;
-  if (!isAdmin) return <div className="wrap sec narrow"><div className="empty"><p>هذا الحساب ما عنده صلاحية الإدارة.</p><a className="btn-r" href="#/">الرئيسية</a></div></div>;
+  if (adminChecking) return <div className="wrap sec narrow"><div className="empty"><p>جاري التحقق من الصلاحية...</p></div></div>;
+  if (!isAdmin) return <div className="wrap sec narrow"><div className="empty"><p>هذا الحساب ({user.email}) ما عنده صلاحية الإدارة.</p><a className="btn-r" href="#/">الرئيسية</a></div></div>;
 
   const act: Act = {
     setStatus: async (l, status, reason) => {

@@ -3,7 +3,7 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 
 type A = {
-  user: User | null; ready: boolean; isAdmin: boolean; name: string; recovering: boolean;
+  user: User | null; ready: boolean; isAdmin: boolean; adminChecking: boolean; name: string; recovering: boolean;
   resetPassword: (email: string) => Promise<string | null>;
   updatePassword: (pass: string) => Promise<string | null>;
   signUp: (email: string, pass: string, name: string) => Promise<string | null>;
@@ -24,6 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [adminChecking, setAdminChecking] = useState(false);
   const [recovering, setRecovering] = useState(false);
 
   useEffect(() => {
@@ -35,15 +36,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setIsAdmin(false);
-    if (!supabase || !user) return;
+    if (!supabase || !user) { setAdminChecking(false); return; }
     let live = true;
+    setAdminChecking(true);
     supabase.from("admins").select("user_id").eq("user_id", user.id).maybeSingle()
-      .then(({ data }) => { if (live) setIsAdmin(!!data); });
+      .then(({ data }) => { if (live) { setIsAdmin(!!data); setAdminChecking(false); } });
     return () => { live = false; };
   }, [user?.id]); // eslint-disable-line
 
   const value: A = {
-    user, ready, isAdmin, recovering, name: (user?.user_metadata?.name as string) || user?.email?.split("@")[0] || "",
+    user, ready, isAdmin, adminChecking, recovering, name: (user?.user_metadata?.name as string) || user?.email?.split("@")[0] || "",
     signUp: async (email, password, name) => {
       if (!supabase) return "الموقع غير موصول بقاعدة البيانات (ملف .env).";
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { name } } });
