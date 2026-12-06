@@ -37,6 +37,9 @@ function save(k: string, v: unknown) {
   try { localStorage.setItem("soogi_" + k, JSON.stringify(v)); } catch { /* ignore */ }
 }
 
+// سبب الفشل التقني (يظهر في الرسالة عشان نعرف المشكلة)
+const why = (e: unknown) => { const m = (e as { message?: string })?.message; return m ? ` (${m})` : ""; };
+
 const toItem = (l: Listing): Item => ({
   id: l.id, title: l.title, price: l.price, cat: l.cat, cond: l.cond, fac: l.fac, seller: l.seller, phone: l.phone,
   e: CATS.find((c) => c.id === l.cat)?.e ?? "🛍️", h: l.id % 360, n: l.images.length, desc: l.desc, views: 0, images: l.images,
@@ -55,7 +58,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => save("cart", cart), [cart]);
   useEffect(() => save("favs", favs), [favs]);
   useEffect(() => save("recent", recent), [recent]);
-  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2400); return () => clearTimeout(t); }, [toast]);
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), toast.length > 40 ? 8000 : 2400); return () => clearTimeout(t); }, [toast]);
 
   const refreshMarket = useCallback(async () => {
     if (!supabase) { setLoading(false); return; }
@@ -81,9 +84,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     for (let i = 0; i < srcs.length; i++) {
       if (!srcs[i].startsWith("data:")) { urls.push(srcs[i]); continue; }
       const blob = await (await fetch(srcs[i])).blob();
-      const path = `${user!.id}/${Date.now()}-${i}.jpg`;
-      const { error } = await supabase!.storage.from(BUCKET).upload(path, blob, { contentType: "image/jpeg" });
-      if (error) throw error;
+      let path = "", err: unknown = null;
+      for (let t = 0; t < 2; t++) { // محاولتين لكل صورة (الشبكة ممكن تقطع)
+        path = `${user!.id}/${Date.now()}-${i}-${t}.jpg`;
+        const { error } = await supabase!.storage.from(BUCKET).upload(path, blob, { contentType: "image/jpeg" });
+        err = error;
+        if (!error) break;
+      }
+      if (err) throw err;
       paths.push(path);
       urls.push(supabase!.storage.from(BUCKET).getPublicUrl(path).data.publicUrl);
     }
@@ -108,9 +116,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (error) throw error;
         await refreshMine();
         return true;
-      } catch {
+      } catch (e) {
+        console.error("addListing failed:", e);
         if (paths.length) await supabase.storage.from(BUCKET).remove(paths);
-        setToast("ما قدرنا ننشر الإعلان. تأكد من الاتصال وحاول تاني.");
+        setToast("ما قدرنا ننشر الإعلان" + why(e) + ". حاول تاني.");
         return false;
       }
     },
@@ -124,9 +133,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         await deleteImages(old.images.filter((u) => !urls.includes(u)));
         await Promise.all([refreshMine(), refreshMarket()]);
         return true;
-      } catch {
+      } catch (e) {
+        console.error("updateListing failed:", e);
         if (paths.length) await supabase.storage.from(BUCKET).remove(paths);
-        setToast("ما قدرنا نحفظ التعديل. حاول تاني.");
+        setToast("ما قدرنا نحفظ التعديل" + why(e) + ". حاول تاني.");
         return false;
       }
     },

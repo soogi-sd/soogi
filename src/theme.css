@@ -1,0 +1,29 @@
+/* هوية سوقي: أخضر زمردي + ذهبي (فوق هيكل التصميم الأصلي) */
+:root{--primary-50:#e1f5f1;--primary-100:#b0e3da;--primary-400:#16a08d;--primary-500:#0b7d6e;--primary-600:#086356;--primary-800:#04362f;--gold:#f4b223;--bg:#f6faf9;--secondary-500:#0b7d6e}
+body{font-family:Cairo,Tajawal,Tahoma,sans-serif;background:var(--bg)}
+/* الهيدر */
+.hdr-top{background:var(--primary-800);border-color:transparent;color:#d7f2ec}
+.deliver small{color:#9fd3c8}
+.top-links{color:#fff}.lang{border-color:#ffffff40}
+.logo-mark{background:var(--primary-500);color:var(--gold);box-shadow:inset 0 0 0 3px var(--gold)}
+.sell{background:var(--gold);color:var(--primary-800)}.sell:hover{background:#e0a010}
+.ico em{background:var(--gold);color:var(--primary-800)}
+.heart.on{color:#e0245e}
+/* البنر */
+.hero{position:relative}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 18%,#ffffff14 0 130px,#0000 131px),radial-gradient(circle at 90% 92%,#f4b2231f 0 170px,#0000 171px)}
+.hero-txt,.hero-art{position:relative;z-index:1}
+.btn-w{background:var(--gold);color:var(--primary-800)}.btn-w:hover{background:#e0a010}
+.dots button.on{background:var(--gold)}
+/* العناوين والكروت */
+.sec-h h2{position:relative;padding-inline-start:14px}
+.sec-h h2::before{content:"";position:absolute;inset-inline-start:0;top:.25em;bottom:.25em;width:5px;border-radius:3px;background:var(--gold)}
+.pcard:hover{border-color:var(--primary-500)}
+/* الفوتر */
+.ftr{background:var(--primary-800);border-color:transparent;color:#cfeae4}
+.news h4,.cols h5{color:#fff}
+.news p,.cols a{color:#bfe3da}.cols a:hover{color:var(--gold)}
+.cols,.copy{border-color:#ffffff1f}.copy{color:#8fc5b9}
+.news input{background:#ffffff14;border-color:#ffffff26;color:#fff}
+.news input::placeholder{color:#9fd3c8}
+.news button{background:var(--gold);color:var(--primary-800)}

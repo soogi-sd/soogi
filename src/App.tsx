@@ -14,6 +14,7 @@ import Login from "./pages/Login";
 import Terms from "./pages/Terms";
 import Help from "./pages/Help";
 import About from "./pages/About";
+import { Contact, Points, Featured } from "./pages/Info";
 import "./launch.css";
 import "./add.css";
 import { useHash } from "./router";
@@ -38,6 +39,9 @@ export default function App() {
   else if (r === "terms") page = <Terms />;
   else if (r === "help") page = <Help />;
   else if (r === "about") page = <About />;
+  else if (r === "contact") page = <Contact />;
+  else if (r === "points") page = <Points />;
+  else if (r === "featured") page = <Featured />;
   else if (r === "soon") page = <Soon id={a} />;
   else page = <Home />;
   return (

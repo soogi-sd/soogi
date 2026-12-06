@@ -7,8 +7,8 @@ export default function Footer() {
       </div>
       <div className="wrap cols">
         <div><h5>اكتشف سوقي</h5><a href="#/about">عن سوقي</a><a href="#/add">كيف أبيع؟</a><a href="#/cat/all">كل الإعلانات</a></div>
-        <div><h5>خدمة الطلاب</h5><a href="#/help">الأسئلة الشائعة</a><a href="#/help">بلّغ عن إعلان</a></div>
-        <div><h5>خدمات سوقي</h5><a href="#/terms">الشروط والأحكام</a></div>
+        <div><h5>خدمة الطلاب</h5><a href="#/help">الأسئلة الشائعة</a><a href="#/contact">تواصل معنا</a><a href="#/help">بلّغ عن إعلان</a></div>
+        <div><h5>خدمات سوقي</h5><a href="#/points">نقاط التسليم</a><a href="#/featured">إعلان مميز</a><a href="#/terms">الشروط والأحكام</a></div>
       </div>
       <div className="wrap copy">جميع الحقوق محفوظة لسوقي © 2026 · التسليم والدفع بين الطالب والبائع مباشرة.</div>
     </footer>

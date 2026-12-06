@@ -21,7 +21,7 @@ export default function Header() {
           <div className="top-links">
             {isAdmin && <a href="#/admin">الإدارة</a>}
             {user && <a href="#/login">حسابي</a>}
-            <a href="#/soon/points">نقاط التسليم</a>
+            <a href="#/points">نقاط التسليم</a>
             <span className="lang">عربي</span>
           </div>
         </div>
@@ -46,12 +46,12 @@ export default function Header() {
             )}
           </div>
           <form className="search" onSubmit={submit} role="search">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke="#d4070e"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke="#0b7d6e"/></svg>
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث في سوقي" aria-label="بحث" />
           </form>
           <a href="#/add" className="sell">بيع حاجتك</a>
           <a href={user ? "#/my" : "#/login"} className="acct">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#d4070e" strokeWidth="1.6"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="9.5" r="3.2"/><path d="M5.5 19c1.5-3 4-4 6.5-4s5 1 6.5 4"/></svg>
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0b7d6e" strokeWidth="1.6"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="9.5" r="3.2"/><path d="M5.5 19c1.5-3 4-4 6.5-4s5 1 6.5 4"/></svg>
             <span><small>مرحباً، {user ? name : "زائرنا"}</small><b>{user ? "إعلاناتي" : "تسجيل الدخول"}</b></span>
           </a>
           <a href="#/favs" className="ico" aria-label="المفضلة">
