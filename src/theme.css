@@ -33,3 +33,10 @@ body{font-family:Cairo,Tajawal,Tahoma,sans-serif;background:var(--bg)}
 .why-c span{color:var(--primary-800);line-height:0}
 .menu-ic{width:22px;display:grid;place-items:center;color:var(--primary-500)}
 .logo{gap:8px}
+
+/* اسم المنصة بالخط الكوفي + عبارة "سوق الطلاب" أوضح */
+.logo-txt{gap:3px}
+.logo-txt small{display:block!important;font-size:15px;font-weight:800;color:var(--primary-600);letter-spacing:.2px}
+@media(max-width:900px){.logo-txt small{font-size:12px}}
+.note{background:var(--primary-50);border:1px solid var(--primary-100);color:var(--primary-800);padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:14px}
+.note a{color:var(--primary-600);font-weight:700;text-decoration:underline}

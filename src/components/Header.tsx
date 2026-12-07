@@ -4,11 +4,12 @@ import { go } from "../router";
 import { useStore } from "../store";
 import { useAuth } from "../auth";
 import Logo from "./Logo";
+import KufiName from "./KufiName";
 import { CatIcon } from "../icons";
 
 export default function Header() {
   const { cart, favs } = useStore();
-  const { user, name, isAdmin } = useAuth();
+  const { user, name, isAdmin, registered } = useAuth();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const submit = (e: FormEvent) => { e.preventDefault(); if (q.trim().length > 1) go("search/" + encodeURIComponent(q.trim())); };
@@ -22,8 +23,8 @@ export default function Header() {
           </div>
           <div className="top-links">
             {isAdmin && <a href="#/admin">الإدارة</a>}
-            {user && <a href="#/login">حسابي</a>}
-            <a href="#/points">نقاط التسليم</a>
+            {registered && <a href="#/login">حسابي</a>}
+            <a href="#/points">نصائح السلامة</a>
           </div>
         </div>
       </div>
@@ -31,7 +32,7 @@ export default function Header() {
         <div className="wrap hdr-main-in">
           <a href="#/" className="logo" aria-label="بيناتنا">
             <Logo />
-            <span className="logo-txt"><b>بيناتنا</b><small>سوق الطلاب</small></span>
+            <span className="logo-txt"><KufiName height={38} /><small>سوق الطلاب</small></span>
           </a>
           <div className="shopby">
             <button className="shopby-btn" onClick={() => setOpen(!open)} aria-expanded={open}>

@@ -20,7 +20,7 @@ type Errs = Partial<Record<"title" | "cat" | "fac" | "price" | "seller" | "phone
 
 export default function Add({ editId }: { editId?: string }) {
   const { addListing, updateListing, listings, mineLoaded } = useStore();
-  const { user, ready } = useAuth();
+  const { user } = useAuth();
   const [f, setF] = useState({ title: "", cat: "", cond: "مستعمل" as "جديد" | "مستعمل", fac: "", price: "", seller: "", phone: "", desc: "" });
   const [images, setImages] = useState<string[]>([]);
   const [errs, setErrs] = useState<Errs>({});
@@ -75,11 +75,11 @@ export default function Add({ editId }: { editId?: string }) {
   const cls = (k: keyof Errs) => "fld" + (errs[k] ? " bad" : "");
   const Err = ({ k }: { k: keyof Errs }) => (errs[k] ? <span className="err" role="alert">{errs[k]}</span> : null);
 
-  if (ready && !user) return <div className="wrap sec narrow"><div className="empty"><p>سجّل دخولك عشان تقدر تنشر إعلان.</p><a className="btn-r" href="#/login">دخول / حساب جديد</a></div></div>;
   if (editId && !edit) return <div className="wrap sec narrow"><div className="empty"><p>{mineLoaded ? "ما لقينا هذا الإعلان." : "جاري التحميل..."}</p><a className="btn-r" href="#/my">إعلاناتي</a></div></div>;
   return (
     <div className="wrap sec narrow">
       <div className="sec-h"><h2>{edit ? "تعديل الإعلان" : "بيع حاجتك"}</h2><p>{edit ? "بعد التعديل يرجع للمراجعة" : "الإعلان يظهر بعد موافقة الإدارة"}</p></div>
+      {!edit && (!user || user.is_anonymous) && <div className="note">تقدر تنشر بدون حساب. لو عايز تعدّل أو تحذف إعلانك من أي جهاز، <a href="#/login">سجّل حساب</a> (ولو نشرت قبله، إعلاناتك تفضل معاك).</div>}
       <form className="form" onSubmit={submit} noValidate>
         <div className={cls("images")}>
           <label>الصور <small>(حتى {MAX} صور، أول صورة هي الغلاف)</small></label>

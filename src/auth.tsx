@@ -3,7 +3,7 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 
 type A = {
-  user: User | null; ready: boolean; isAdmin: boolean; adminChecking: boolean; name: string; recovering: boolean;
+  user: User | null; ready: boolean; isAdmin: boolean; registered: boolean; adminChecking: boolean; name: string; recovering: boolean;
   resetPassword: (email: string) => Promise<string | null>;
   updatePassword: (pass: string) => Promise<string | null>;
   signUp: (email: string, pass: string, name: string) => Promise<string | null>;
@@ -45,9 +45,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user?.id]); // eslint-disable-line
 
   const value: A = {
-    user, ready, isAdmin, adminChecking, recovering, name: (user?.user_metadata?.name as string) || user?.email?.split("@")[0] || "",
+    user, ready, isAdmin, adminChecking, recovering, registered: !!user && !user.is_anonymous,
+    name: (user?.user_metadata?.name as string) || user?.email?.split("@")[0] || (user ? "زائرنا" : ""),
     signUp: async (email, password, name) => {
       if (!supabase) return "الموقع غير موصول بقاعدة البيانات (ملف .env).";
+      if (user?.is_anonymous) { // زائر نشر بدون حساب: نحوّله لحساب كامل وإعلاناته تفضل معاه
+        const { error } = await supabase.auth.updateUser({ email, password, data: { name } });
+        return error ? msg(error.message) : "CONFIRM";
+      }
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { name } } });
       if (error) return msg(error.message);
       return data.session ? null : "CONFIRM";

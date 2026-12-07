@@ -68,9 +68,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (!error && data) setMarketList(data.map(fromRow));
     setLoading(false);
   }, []);
-  const refreshMine = useCallback(async () => {
-    if (!supabase || !user) { setListings([]); setMineLoaded(true); return; }
-    const { data, error } = await supabase.from("listings").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
+  const refreshMine = useCallback(async (uid?: string) => {
+    const id = uid ?? user?.id;
+    if (!supabase || !id) { setListings([]); setMineLoaded(true); return; }
+    const { data, error } = await supabase.from("listings").select("*").eq("user_id", id).order("created_at", { ascending: false });
     if (!error && data) setListings(data.map(fromRow));
     setMineLoaded(true);
   }, [user]);
@@ -81,15 +82,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const items = useMemo(() => [...(SHOW_DEMO ? BASE_ITEMS : []), ...[...market].reverse().map(toItem)], [market]);
   const getItem = useCallback((id: number | string) => items.find((i) => i.id === Number(id)), [items]);
 
+  // النشر بدون حساب: لو الزائر ما مسجّل نفتح له جلسة مجهولة (تحتاج تفعيل Anonymous sign-ins في Supabase)
+  async function ensureUid(): Promise<string> {
+    if (user) return user.id;
+    const { data: s } = await supabase!.auth.getSession();
+    if (s.session?.user) return s.session.user.id;
+    const { data, error } = await supabase!.auth.signInAnonymously();
+    if (error || !data.user) throw error ?? new Error("no session");
+    return data.user.id;
+  }
+
   // يرفع الصور الجديدة (data URL) ويترك الروابط القديمة كما هي
-  async function uploadAll(srcs: string[], paths: string[]): Promise<string[]> {
+  async function uploadAll(srcs: string[], paths: string[], uid: string): Promise<string[]> {
     const urls: string[] = [];
     for (let i = 0; i < srcs.length; i++) {
       if (!srcs[i].startsWith("data:")) { urls.push(srcs[i]); continue; }
       const blob = await (await fetch(srcs[i])).blob();
       let path = "", err: unknown = null;
       for (let t = 0; t < 2; t++) { // محاولتين لكل صورة (الشبكة ممكن تقطع)
-        path = `${user!.id}/${Date.now()}-${i}-${t}.jpg`;
+        path = `${uid}/${Date.now()}-${i}-${t}.jpg`;
         const { error } = await supabase!.storage.from(BUCKET).upload(path, blob, { contentType: "image/jpeg" });
         err = error;
         if (!error) break;
@@ -111,13 +122,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     toggleFav: (id) => { setFavs((l) => flip(l, id)); setToast(favs.includes(id) ? "تمت الإزالة من المفضلة" : "تمت الإضافة إلى المفضلة"); },
     addRecent: (id) => setRecent((l) => [id, ...l.filter((x) => x !== id)].slice(0, 8)),
     addListing: async (l) => {
-      if (!supabase || !user) { setToast("سجّل دخولك أولاً."); return false; }
+      if (!supabase) { setToast("الموقع غير موصول بقاعدة البيانات."); return false; }
       const paths: string[] = [];
       try {
-        const urls = await uploadAll(l.images, paths);
+        const uid = await ensureUid();
+        const urls = await uploadAll(l.images, paths, uid);
         const { error } = await supabase.from("listings").insert(row(l, urls));
         if (error) throw error;
-        await refreshMine();
+        await refreshMine(uid);
         return true;
       } catch (e) {
         console.error("addListing failed:", e);
@@ -130,7 +142,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (!supabase || !user) { setToast("سجّل دخولك أولاً."); return false; }
       const paths: string[] = [];
       try {
-        const urls = await uploadAll(l.images, paths);
+        const urls = await uploadAll(l.images, paths, user.id);
         const { data, error } = await supabase.from("listings").update({ ...row(l, urls), status: "pending", reason: null }).eq("id", old.id).select("id");
         if (error || !data?.length) throw error ?? new Error("no rows");
         await deleteImages(old.images.filter((u) => !urls.includes(u)));

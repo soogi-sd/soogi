@@ -26,7 +26,7 @@ export default function Login() {
     </div>
   );
 
-  if (user) return (
+  if (user && !user.is_anonymous) return (
     <div className="wrap sec narrow"><div className="form adm-login">
       <h2>مرحباً {name}</h2><p className="muted">{user.email}</p>
       <a className="btn-r big" href="#/my">إعلاناتي</a>

@@ -3,6 +3,11 @@
 ## 1) تحديث قاعدة البيانات (مرة واحدة)
 Supabase ← SQL Editor ← الصق محتوى `supabase/migration-2.sql` ← Run.
 
+## 1-ب) تفعيل النشر بدون حساب (مهم)
+Supabase ← Authentication ← Sign In / Providers ← فعّل **Allow anonymous sign-ins**.
+من غير التفعيل ده، زر النشر بيعطي خطأ للزائر اللي ما عنده حساب.
+نصيحة: فعّل كمان CAPTCHA من Authentication ← Attack Protection عشان تقلل الإعلانات العشوائية. وكل إعلان بيراجعه الأدمن قبل الظهور.
+
 ## 2) النشر على GitHub Pages
 1. أنشئ مستودع على GitHub (للخطة المجانية لازم يكون Public).
 2. ارفع المشروع (من غير `node_modules` و`.env`، الـ `.gitignore` بيتكفل بيها).

@@ -8,7 +8,7 @@ export type Item = {
 };
 
 export const CATS: Cat[] = [
-  { id: "books", name: "كتب ومذكرات", e: "📚", from: "#c1d9cc", to: "#e3efe6" },
+  { id: "books", name: "كتب وشيتات", e: "📚", from: "#c1d9cc", to: "#e3efe6" },
   { id: "computers", name: "لابتوبات وكمبيوتر", e: "💻", from: "#e6dcc4", to: "#f3eddc" },
   { id: "phones", name: "هواتف وإلكترونيات", e: "📱", from: "#ffd6bd", to: "#ffeadc" },
   { id: "office", name: "أدوات مكتبية", e: "✏️", from: "#fbbcbf", to: "#ffe0e1" },
@@ -23,7 +23,7 @@ export const BASE_ITEMS: Item[] = [
   { id: 2, title: "لابتوب HP Core i5 رام 8", price: 420000, cat: "computers", cond: "مستعمل", fac: "الهندسة", seller: "مها", phone: "249912345602", e: "💻", h: 200, n: 5, views: 310, desc: "شغال تمام، بطارية ساعتين، معاه شنطة وشاحن أصلي." },
   { id: 3, title: "آلة حاسبة علمية Casio fx-991", price: 18000, cat: "office", cond: "جديد", fac: "العلوم", seller: "عمر", phone: "249912345603", e: "🧮", h: 40, n: 2, views: 95, desc: "جديدة بالكرتونة، مسموحة في الامتحانات." },
   { id: 4, title: "شنطة ظهر للابتوب", price: 25000, cat: "bags", cond: "مستعمل", fac: "الاقتصاد", seller: "مها", phone: "249912345602", e: "🎒", h: 150, n: 3, views: 80, desc: "مقاومة للماء، فيها جيب للابتوب 15 بوصة." },
-  { id: 5, title: "مذكرات محاسبة مالية (ملزمة كاملة)", price: 3500, cat: "books", cond: "مستعمل", fac: "الاقتصاد", seller: "سارة", phone: "249912345604", e: "📒", h: 25, n: 2, views: 150, desc: "ملزمة ملخصة بخط واضح، فيها حلول أسئلة سنين فاتت." },
+  { id: 5, title: "شيتات محاسبة مالية (ملزمة كاملة)", price: 3500, cat: "books", cond: "مستعمل", fac: "الاقتصاد", seller: "سارة", phone: "249912345604", e: "📒", h: 25, n: 2, views: 150, desc: "ملزمة ملخصة بخط واضح، فيها حلول أسئلة سنين فاتت." },
   { id: 6, title: "سماعات بلوتوث", price: 22000, cat: "phones", cond: "جديد", fac: "الآداب", seller: "خالد", phone: "249912345605", e: "🎧", h: 280, n: 4, views: 210, desc: "بطارية تدوم 20 ساعة، لون أسود." },
   { id: 7, title: "جاكيت رياضي مقاس L", price: 15000, cat: "clothes", cond: "مستعمل", fac: "التربية", seller: "عمر", phone: "249912345603", e: "🧥", h: 350, n: 3, views: 60, desc: "لبسته مرتين بس." },
   { id: 8, title: "مروحة طاولة صغيرة", price: 12000, cat: "home", cond: "مستعمل", fac: "الطب", seller: "سارة", phone: "249912345604", e: "🌀", h: 185, n: 2, views: 70, desc: "ثلاث سرعات وشغالة كويس." },
